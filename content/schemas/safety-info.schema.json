@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Important Safety Information",
+  "description": "The ISI shown with every promotional use of a drug.",
+  "x-governance": "hls-governance",
+  "required": ["title", "drug", "indication", "version"],
+  "properties": {
+    "title": { "type": "string", "title": "Title", "maxLength": 120 },
+    "drug": {
+      "type": "string",
+      "title": "Drug",
+      "x-semantic-type": "reference",
+      "x-reference": { "schemas": ["drug"] }
+    },
+    "version": { "type": "string", "title": "Version", "pattern": "^[0-9]+\\.[0-9]+$" },
+    "effectiveDate": { "type": "string", "title": "Effective date", "format": "date" },
+    "boxedWarning": { "type": "string", "title": "Boxed warning", "x-semantic-type": "rich-text", "x-translatable": true },
+    "indication": { "type": "string", "title": "Indication", "x-semantic-type": "rich-text", "x-translatable": true },
+    "contraindications": { "type": "string", "title": "Contraindications", "x-semantic-type": "rich-text", "x-translatable": true },
+    "warnings": { "type": "string", "title": "Warnings and precautions", "x-semantic-type": "rich-text", "x-translatable": true },
+    "adverseReactions": { "type": "string", "title": "Most common adverse reactions", "x-semantic-type": "rich-text", "x-translatable": true }
+  }
+}

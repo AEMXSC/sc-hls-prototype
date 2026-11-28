@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "schemaName": "provider"
+  },
+  "data": {
+    "name": "Lucas Brennan",
+    "credentials": "MD",
+    "npi": "0000000025",
+    "specialties": [
+      "specialty:pulmonology"
+    ],
+    "photo": "",
+    "bio": "<p>Dr. Brennan treats adults with asthma and COPD and runs the pulmonary rehabilitation program.</p><p><em>Fictional profile for demonstration.</em></p>",
+    "acceptingNewPatients": false,
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "locations": [
+      {
+        "name": "Northside Lung Clinic",
+        "streetAddress": "15 Elm Avenue",
+        "city": "Phoenix",
+        "region": "AZ",
+        "postalCode": "85004",
+        "telephone": "480-555-0142"
+      },
+      {
+        "name": "Valley Respiratory Care",
+        "streetAddress": "900 Mesa Drive",
+        "city": "Scottsdale",
+        "region": "AZ",
+        "postalCode": "85251",
+        "telephone": "480-555-0177"
+      }
+    ],
+    "prescribes": [
+      "/drugs/respiliq"
+    ]
+  }
+}

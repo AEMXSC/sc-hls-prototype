@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "schemaName": "hls-governance"
+  },
+  "data": {
+    "owner": "Respiratory brand team",
+    "mlrStatus": "In MLR review",
+    "jobCode": "RSQ-20877",
+    "audience": "Both",
+    "regions": [
+      "US",
+      "CA"
+    ],
+    "reviewers": [
+      "Medical: A. Novak"
+    ],
+    "notes": "Waiting on regulatory sign-off for the CA label."
+  }
+}

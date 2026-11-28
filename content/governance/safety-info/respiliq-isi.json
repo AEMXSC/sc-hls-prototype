@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "schemaName": "hls-governance"
+  },
+  "data": {
+    "owner": "Regulatory affairs",
+    "mlrStatus": "Approved",
+    "jobCode": "RSQ-20878",
+    "approvedOn": "2026-09-10",
+    "expiresOn": "2026-12-15",
+    "audience": "Both",
+    "regions": [
+      "US"
+    ],
+    "reviewers": [
+      "Regulatory: M. Silva"
+    ],
+    "notes": "Expires mid-December: renewal review booked."
+  }
+}

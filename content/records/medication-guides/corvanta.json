@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "schemaName": "medication-guide"
+  },
+  "data": {
+    "title": "Medication Guide: Corvanta",
+    "drug": "/drugs/corvanta",
+    "effectiveDate": "2026-10-01",
+    "mostImportant": "<p>Call your doctor right away if you have muscle pain, tenderness or weakness you cannot explain.</p>",
+    "whatIsIt": "<p>Corvanta is a prescription medicine that lowers \"bad\" cholesterol.</p>",
+    "howToTake": "<ul><li>Take one tablet once a day, with or without food.</li><li>Do not stop without talking to your doctor.</li></ul>",
+    "sideEffects": "<p>The most common side effects are headache, muscle aches and nausea.</p><p><em>Fictional product for demonstration only. Not medical advice.</em></p>"
+  }
+}

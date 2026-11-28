@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "schemaName": "hls-governance"
+  },
+  "data": {
+    "owner": "Cardio brand team",
+    "mlrStatus": "Approved",
+    "jobCode": "CRV-10421",
+    "approvedOn": "2026-09-28",
+    "expiresOn": "2027-09-28",
+    "audience": "Both",
+    "regions": [
+      "US"
+    ],
+    "reviewers": [
+      "Medical: J. Patel",
+      "Legal: R. Chen",
+      "Regulatory: M. Silva"
+    ]
+  }
+}

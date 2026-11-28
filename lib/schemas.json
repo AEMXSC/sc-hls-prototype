@@ -1,0 +1,461 @@
+{
+  "drug": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "title": "Drug",
+    "description": "A medicine, modelled on schema.org/Drug.",
+    "x-governance": "hls-governance",
+    "required": [
+      "name",
+      "genericName",
+      "ndc"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Brand name",
+        "maxLength": 60
+      },
+      "genericName": {
+        "type": "string",
+        "title": "Generic name",
+        "description": "schema.org nonProprietaryName",
+        "maxLength": 80
+      },
+      "ndc": {
+        "type": "string",
+        "title": "NDC product code",
+        "description": "Labeler-product code, e.g. 70123-401. Unique across drugs.",
+        "pattern": "^[0-9]{4,5}-[0-9]{3,4}$",
+        "x-unique": true
+      },
+      "drugClass": {
+        "type": "string",
+        "title": "Drug class",
+        "maxLength": 80
+      },
+      "dosageForm": {
+        "type": "string",
+        "title": "Dosage form",
+        "enum": [
+          "Tablet",
+          "Capsule",
+          "Injection",
+          "Oral solution",
+          "Inhaler"
+        ]
+      },
+      "prescriptionStatus": {
+        "type": "string",
+        "title": "Prescription status",
+        "enum": [
+          "Prescription only",
+          "Over the counter"
+        ]
+      },
+      "therapeuticAreas": {
+        "type": "array",
+        "title": "Therapeutic areas",
+        "x-semantic-type": "tags",
+        "x-taxonomy": {
+          "path": "/taxonomy",
+          "category": "therapeutic-area"
+        },
+        "items": {
+          "type": "string",
+          "title": "Therapeutic area"
+        }
+      },
+      "image": {
+        "type": "string",
+        "title": "Product image",
+        "x-semantic-type": "asset",
+        "x-asset": {
+          "types": [
+            "image"
+          ]
+        }
+      },
+      "imageAlt": {
+        "type": "string",
+        "title": "Image alt text",
+        "maxLength": 160,
+        "x-translatable": true
+      },
+      "summary": {
+        "type": "string",
+        "title": "Summary",
+        "x-semantic-type": "rich-text",
+        "x-translatable": true
+      },
+      "safetyInfo": {
+        "type": "string",
+        "title": "Important Safety Information",
+        "x-semantic-type": "reference",
+        "x-reference": {
+          "schemas": [
+            "safety-info"
+          ]
+        }
+      },
+      "medicationGuide": {
+        "type": "string",
+        "title": "Medication guide",
+        "x-semantic-type": "reference",
+        "x-reference": {
+          "schemas": [
+            "medication-guide"
+          ]
+        }
+      }
+    }
+  },
+  "hls-governance": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "title": "Governance (life sciences)",
+    "description": "Review and compliance metadata kept beside a record, never delivered.",
+    "required": [
+      "owner",
+      "mlrStatus"
+    ],
+    "properties": {
+      "owner": {
+        "type": "string",
+        "title": "Content owner"
+      },
+      "mlrStatus": {
+        "type": "string",
+        "title": "MLR status",
+        "description": "Medical, legal and regulatory review.",
+        "enum": [
+          "Draft",
+          "In MLR review",
+          "Approved",
+          "Withdrawn",
+          "Expired"
+        ]
+      },
+      "jobCode": {
+        "type": "string",
+        "title": "Job code",
+        "description": "The approval code printed on promotional material. Unique.",
+        "pattern": "^[A-Z]{2,4}-[0-9]{4,6}$",
+        "x-unique": true
+      },
+      "approvedOn": {
+        "type": "string",
+        "title": "Approved on",
+        "format": "date"
+      },
+      "expiresOn": {
+        "type": "string",
+        "title": "Expires on",
+        "format": "date"
+      },
+      "audience": {
+        "type": "string",
+        "title": "Audience",
+        "enum": [
+          "Patients",
+          "Healthcare professionals",
+          "Both"
+        ]
+      },
+      "regions": {
+        "type": "array",
+        "title": "Approved regions",
+        "items": {
+          "type": "string",
+          "title": "Region",
+          "enum": [
+            "US",
+            "CA",
+            "EU",
+            "UK"
+          ]
+        }
+      },
+      "reviewers": {
+        "type": "array",
+        "title": "Reviewers",
+        "items": {
+          "type": "string",
+          "title": "Reviewer"
+        }
+      },
+      "notes": {
+        "type": "string",
+        "title": "Review notes",
+        "x-semantic-type": "long-text"
+      }
+    }
+  },
+  "medication-guide": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "title": "Medication guide",
+    "description": "Patient Medication Information, written for patients.",
+    "x-governance": "hls-governance",
+    "required": [
+      "title",
+      "drug"
+    ],
+    "properties": {
+      "title": {
+        "type": "string",
+        "title": "Title",
+        "maxLength": 120,
+        "x-translatable": true
+      },
+      "drug": {
+        "type": "string",
+        "title": "Drug",
+        "x-semantic-type": "reference",
+        "x-reference": {
+          "schemas": [
+            "drug"
+          ]
+        }
+      },
+      "effectiveDate": {
+        "type": "string",
+        "title": "Effective date",
+        "format": "date"
+      },
+      "mostImportant": {
+        "type": "string",
+        "title": "The most important information",
+        "x-semantic-type": "rich-text",
+        "x-translatable": true
+      },
+      "whatIsIt": {
+        "type": "string",
+        "title": "What it is",
+        "x-semantic-type": "rich-text",
+        "x-translatable": true
+      },
+      "howToTake": {
+        "type": "string",
+        "title": "How to take it",
+        "x-semantic-type": "rich-text",
+        "x-translatable": true
+      },
+      "sideEffects": {
+        "type": "string",
+        "title": "Possible side effects",
+        "x-semantic-type": "rich-text",
+        "x-translatable": true
+      }
+    }
+  },
+  "provider": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "title": "Provider",
+    "description": "A clinician's profile, modelled on schema.org/Physician.",
+    "x-governance": "hls-governance",
+    "required": [
+      "name",
+      "npi"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Name",
+        "maxLength": 80
+      },
+      "credentials": {
+        "type": "string",
+        "title": "Credentials",
+        "description": "e.g. MD, FACC",
+        "maxLength": 40
+      },
+      "npi": {
+        "type": "string",
+        "title": "NPI",
+        "description": "National Provider Identifier, 10 digits. Unique across providers.",
+        "pattern": "^[0-9]{10}$",
+        "x-unique": true
+      },
+      "specialties": {
+        "type": "array",
+        "title": "Specialties",
+        "x-semantic-type": "tags",
+        "x-taxonomy": {
+          "path": "/taxonomy",
+          "category": "specialty"
+        },
+        "items": {
+          "type": "string",
+          "title": "Specialty"
+        }
+      },
+      "photo": {
+        "type": "string",
+        "title": "Photo",
+        "x-semantic-type": "asset",
+        "x-asset": {
+          "types": [
+            "image"
+          ]
+        }
+      },
+      "bio": {
+        "type": "string",
+        "title": "Biography",
+        "x-semantic-type": "rich-text",
+        "x-translatable": true
+      },
+      "acceptingNewPatients": {
+        "type": "boolean",
+        "title": "Accepting new patients",
+        "default": true
+      },
+      "languages": {
+        "type": "array",
+        "title": "Languages",
+        "items": {
+          "type": "string",
+          "title": "Language",
+          "enum": [
+            "English",
+            "Spanish",
+            "French",
+            "Mandarin",
+            "Arabic"
+          ]
+        }
+      },
+      "locations": {
+        "type": "array",
+        "title": "Locations",
+        "items": {
+          "$ref": "#/$defs/location",
+          "title": "Location"
+        }
+      },
+      "prescribes": {
+        "type": "array",
+        "title": "Featured treatments",
+        "items": {
+          "type": "string",
+          "title": "Drug",
+          "x-semantic-type": "reference",
+          "x-reference": {
+            "schemas": [
+              "drug"
+            ]
+          }
+        }
+      }
+    },
+    "$defs": {
+      "location": {
+        "type": "object",
+        "title": "Location",
+        "required": [
+          "name",
+          "city"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Clinic name"
+          },
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address"
+          },
+          "city": {
+            "type": "string",
+            "title": "City"
+          },
+          "region": {
+            "type": "string",
+            "title": "State"
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "ZIP code",
+            "pattern": "^[0-9]{5}$"
+          },
+          "telephone": {
+            "type": "string",
+            "title": "Telephone"
+          }
+        }
+      }
+    }
+  },
+  "safety-info": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "title": "Important Safety Information",
+    "description": "The ISI shown with every promotional use of a drug.",
+    "x-governance": "hls-governance",
+    "required": [
+      "title",
+      "drug",
+      "indication",
+      "version"
+    ],
+    "properties": {
+      "title": {
+        "type": "string",
+        "title": "Title",
+        "maxLength": 120
+      },
+      "drug": {
+        "type": "string",
+        "title": "Drug",
+        "x-semantic-type": "reference",
+        "x-reference": {
+          "schemas": [
+            "drug"
+          ]
+        }
+      },
+      "version": {
+        "type": "string",
+        "title": "Version",
+        "pattern": "^[0-9]+\\.[0-9]+$"
+      },
+      "effectiveDate": {
+        "type": "string",
+        "title": "Effective date",
+        "format": "date"
+      },
+      "boxedWarning": {
+        "type": "string",
+        "title": "Boxed warning",
+        "x-semantic-type": "rich-text",
+        "x-translatable": true
+      },
+      "indication": {
+        "type": "string",
+        "title": "Indication",
+        "x-semantic-type": "rich-text",
+        "x-translatable": true
+      },
+      "contraindications": {
+        "type": "string",
+        "title": "Contraindications",
+        "x-semantic-type": "rich-text",
+        "x-translatable": true
+      },
+      "warnings": {
+        "type": "string",
+        "title": "Warnings and precautions",
+        "x-semantic-type": "rich-text",
+        "x-translatable": true
+      },
+      "adverseReactions": {
+        "type": "string",
+        "title": "Most common adverse reactions",
+        "x-semantic-type": "rich-text",
+        "x-translatable": true
+      }
+    }
+  }
+}

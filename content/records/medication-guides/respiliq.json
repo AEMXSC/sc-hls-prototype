@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "schemaName": "medication-guide"
+  },
+  "data": {
+    "title": "Medication Guide: Respiliq",
+    "drug": "/drugs/respiliq",
+    "effectiveDate": "2026-09-15",
+    "mostImportant": "<p>Respiliq is not a rescue inhaler. Always carry your rescue inhaler.</p>",
+    "whatIsIt": "<p>Respiliq is a prescription medicine used once a day to help control asthma.</p>",
+    "howToTake": "<ul><li>One inhalation once a day, at the same time each day.</li><li>Rinse your mouth after use.</li></ul>",
+    "sideEffects": "<p>The most common side effects are sore throat, headache and shaking.</p><p><em>Fictional product for demonstration only. Not medical advice.</em></p>"
+  }
+}

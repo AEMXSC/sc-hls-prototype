@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Medication guide",
+  "description": "Patient Medication Information, written for patients.",
+  "x-governance": "hls-governance",
+  "required": ["title", "drug"],
+  "properties": {
+    "title": { "type": "string", "title": "Title", "maxLength": 120, "x-translatable": true },
+    "drug": {
+      "type": "string",
+      "title": "Drug",
+      "x-semantic-type": "reference",
+      "x-reference": { "schemas": ["drug"] }
+    },
+    "effectiveDate": { "type": "string", "title": "Effective date", "format": "date" },
+    "mostImportant": { "type": "string", "title": "The most important information", "x-semantic-type": "rich-text", "x-translatable": true },
+    "whatIsIt": { "type": "string", "title": "What it is", "x-semantic-type": "rich-text", "x-translatable": true },
+    "howToTake": { "type": "string", "title": "How to take it", "x-semantic-type": "rich-text", "x-translatable": true },
+    "sideEffects": { "type": "string", "title": "Possible side effects", "x-semantic-type": "rich-text", "x-translatable": true }
+  }
+}

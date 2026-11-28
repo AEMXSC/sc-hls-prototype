@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "schemaName": "drug"
+  },
+  "data": {
+    "name": "Corvanta",
+    "genericName": "relvastatin calcium",
+    "ndc": "70123-401",
+    "drugClass": "HMG-CoA reductase inhibitor (statin)",
+    "dosageForm": "Tablet",
+    "prescriptionStatus": "Prescription only",
+    "therapeuticAreas": [
+      "therapeutic-area:cardiology",
+      "therapeutic-area:metabolic"
+    ],
+    "image": "",
+    "imageAlt": "Corvanta 20 mg tablet bottle",
+    "summary": "<p>Corvanta lowers LDL cholesterol when diet and exercise alone are not enough.</p><p><em>Fictional product for demonstration only. Not medical advice.</em></p>",
+    "safetyInfo": "/safety-info/corvanta-isi",
+    "medicationGuide": "/medication-guides/corvanta"
+  }
+}

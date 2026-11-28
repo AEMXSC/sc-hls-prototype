@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "schemaName": "provider"
+  },
+  "data": {
+    "name": "Amara Okafor",
+    "credentials": "MD, FACC",
+    "npi": "0000000017",
+    "specialties": [
+      "specialty:cardiology",
+      "specialty:preventive-cardiology"
+    ],
+    "photo": "",
+    "bio": "<p>Dr. Okafor leads the lipid clinic and focuses on preventing heart disease in families with high cholesterol.</p><p><em>Fictional profile for demonstration.</em></p>",
+    "acceptingNewPatients": true,
+    "languages": [
+      "English",
+      "French"
+    ],
+    "locations": [
+      {
+        "name": "Lakeside Heart Center",
+        "streetAddress": "200 First Street SW",
+        "city": "Rochester",
+        "region": "MN",
+        "postalCode": "55905",
+        "telephone": "507-555-0100"
+      }
+    ],
+    "prescribes": [
+      "/drugs/corvanta"
+    ]
+  }
+}

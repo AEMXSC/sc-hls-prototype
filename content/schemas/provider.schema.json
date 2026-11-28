@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Provider",
+  "description": "A clinician's profile, modelled on schema.org/Physician.",
+  "x-governance": "hls-governance",
+  "required": ["name", "npi"],
+  "properties": {
+    "name": { "type": "string", "title": "Name", "maxLength": 80 },
+    "credentials": { "type": "string", "title": "Credentials", "description": "e.g. MD, FACC", "maxLength": 40 },
+    "npi": {
+      "type": "string",
+      "title": "NPI",
+      "description": "National Provider Identifier, 10 digits. Unique across providers.",
+      "pattern": "^[0-9]{10}$",
+      "x-unique": true
+    },
+    "specialties": {
+      "type": "array",
+      "title": "Specialties",
+      "x-semantic-type": "tags",
+      "x-taxonomy": { "path": "/taxonomy", "category": "specialty" },
+      "items": { "type": "string", "title": "Specialty" }
+    },
+    "photo": { "type": "string", "title": "Photo", "x-semantic-type": "asset", "x-asset": { "types": ["image"] } },
+    "bio": { "type": "string", "title": "Biography", "x-semantic-type": "rich-text", "x-translatable": true },
+    "acceptingNewPatients": { "type": "boolean", "title": "Accepting new patients", "default": true },
+    "languages": {
+      "type": "array",
+      "title": "Languages",
+      "items": { "type": "string", "title": "Language", "enum": ["English", "Spanish", "French", "Mandarin", "Arabic"] }
+    },
+    "locations": {
+      "type": "array",
+      "title": "Locations",
+      "items": { "$ref": "#/$defs/location", "title": "Location" }
+    },
+    "prescribes": {
+      "type": "array",
+      "title": "Featured treatments",
+      "items": {
+        "type": "string",
+        "title": "Drug",
+        "x-semantic-type": "reference",
+        "x-reference": { "schemas": ["drug"] }
+      }
+    }
+  },
+  "$defs": {
+    "location": {
+      "type": "object",
+      "title": "Location",
+      "required": ["name", "city"],
+      "properties": {
+        "name": { "type": "string", "title": "Clinic name" },
+        "streetAddress": { "type": "string", "title": "Street address" },
+        "city": { "type": "string", "title": "City" },
+        "region": { "type": "string", "title": "State" },
+        "postalCode": { "type": "string", "title": "ZIP code", "pattern": "^[0-9]{5}$" },
+        "telephone": { "type": "string", "title": "Telephone" }
+      }
+    }
+  }
+}

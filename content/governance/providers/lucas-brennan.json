@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "schemaName": "hls-governance"
+  },
+  "data": {
+    "owner": "Physician directory",
+    "mlrStatus": "Approved",
+    "approvedOn": "2026-08-01",
+    "audience": "Patients",
+    "regions": [
+      "US"
+    ],
+    "reviewers": [
+      "Credentialing: K. Ito"
+    ]
+  }
+}

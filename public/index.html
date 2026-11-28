@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Structured Content GraphQL</title>
+  <meta name="description" content="Prototype: typed GraphQL over the Structured Content API, with references, tags and governance metadata.">
+  <link rel="stylesheet" href="https://unpkg.com/graphiql@3.7.2/graphiql.min.css">
+  <style>
+    :root { --bar: #1d1d1d; --bar-text: #f5f5f5; --muted: #b8b8b8; }
+    html, body { height: 100%; margin: 0; background: #fff; font-family: system-ui, sans-serif; }
+    body { display: flex; flex-direction: column; }
+    header { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; padding: 10px 16px; background: var(--bar); color: var(--bar-text); }
+    header h1 { margin: 0; font-size: 15px; font-weight: 600; }
+    header p { margin: 0; font-size: 13px; color: var(--muted); }
+    header code { color: var(--bar-text); }
+    #graphiql { flex: 1; min-height: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Structured Content GraphQL · prototype</h1>
+    <p>Typed queries over the Structured Content API for <code id="site">aemxsc/hls-structured</code>: references followed, tags with titles, rich text as HTML or plain text, <code>_referencedBy</code> for impact, <code>_governance</code> when signed in.</p>
+  </header>
+  <div id="graphiql">Loading…</div>
+  <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/graphiql@3.7.2/graphiql.min.js"></script>
+  <script>
+    const TABS = [
+      {
+        query: `# 1. Follow references: an ISI, its drug, and the drug's medication guide, in one query.
+query SafetyInfoWithDrug {
+  safetyInfoByPath(_path: "/safety-info/respiliq-isi") {
+    title
+    version
+    effectiveDate
+    boxedWarning { plaintext }
+    drug {
+      name
+      genericName
+      dosageForm
+      therapeuticAreas { id title }
+      medicationGuide { title mostImportant { html } }
+    }
+  }
+}`,
+      },
+      {
+        query: `# 2. Filter by tag, then follow a list of references: cardiologists and what they prescribe.
+query Cardiologists {
+  providerList(filter: { specialties: "specialty:cardiology" }) {
+    total
+    items {
+      name
+      credentials
+      acceptingNewPatients
+      specialties { title }
+      locations { name city region telephone }
+      prescribes {
+        name
+        safetyInfo { version boxedWarning { plaintext } }
+      }
+    }
+  }
+}`,
+      },
+      {
+        query: `# 3. Impact analysis: before changing Corvanta's label, see every record that uses it.
+query WhatUsesCorvanta {
+  drugByPath(_path: "/drugs/corvanta") {
+    name
+    _referencedBy {
+      field
+      record {
+        _path
+        _schema
+        ... on SafetyInfo { title version }
+        ... on MedicationGuide { title }
+        ... on Provider { name }
+      }
+    }
+  }
+}`,
+      },
+      {
+        query: `# 4. Governance metadata (MLR status, job code, reviewers) lives beside each record and is
+# never delivered. Without a token this returns the content and an UNAUTHENTICATED error.
+# Signed in: add {"Authorization": "Bearer <your IMS token>"} in Headers below.
+query Governance {
+  drugList {
+    items {
+      name
+      ndc
+      _governance { mlrStatus jobCode approvedOn expiresOn reviewers }
+    }
+  }
+}`,
+      },
+    ];
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('site')) document.getElementById('site').textContent = params.get('site');
+    const fetcher = GraphiQL.createFetcher({ url: `/api/graphql${window.location.search}` });
+    ReactDOM.createRoot(document.getElementById('graphiql')).render(React.createElement(GraphiQL, {
+      fetcher,
+      defaultTabs: TABS,
+      defaultEditorToolsVisibility: true,
+      shouldPersistHeaders: false,
+    }));
+  </script>
+</body>
+</html>

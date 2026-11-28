@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "schemaName": "hls-governance"
+  },
+  "data": {
+    "owner": "Patient education",
+    "mlrStatus": "Approved",
+    "jobCode": "CRV-10430",
+    "approvedOn": "2026-09-30",
+    "expiresOn": "2027-09-30",
+    "audience": "Patients",
+    "regions": [
+      "US"
+    ],
+    "reviewers": [
+      "Medical: J. Patel"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "schemaName": "hls-governance"
+  },
+  "data": {
+    "owner": "Regulatory affairs",
+    "mlrStatus": "Approved",
+    "jobCode": "CRV-10422",
+    "approvedOn": "2026-09-28",
+    "expiresOn": "2027-03-31",
+    "audience": "Both",
+    "regions": [
+      "US"
+    ],
+    "reviewers": [
+      "Regulatory: M. Silva"
+    ],
+    "notes": "ISI v3.1 follows the October label update."
+  }
+}

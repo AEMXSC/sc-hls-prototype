@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Drug",
+  "description": "A medicine, modelled on schema.org/Drug.",
+  "x-governance": "hls-governance",
+  "required": ["name", "genericName", "ndc"],
+  "properties": {
+    "name": { "type": "string", "title": "Brand name", "maxLength": 60 },
+    "genericName": { "type": "string", "title": "Generic name", "description": "schema.org nonProprietaryName", "maxLength": 80 },
+    "ndc": {
+      "type": "string",
+      "title": "NDC product code",
+      "description": "Labeler-product code, e.g. 70123-401. Unique across drugs.",
+      "pattern": "^[0-9]{4,5}-[0-9]{3,4}$",
+      "x-unique": true
+    },
+    "drugClass": { "type": "string", "title": "Drug class", "maxLength": 80 },
+    "dosageForm": { "type": "string", "title": "Dosage form", "enum": ["Tablet", "Capsule", "Injection", "Oral solution", "Inhaler"] },
+    "prescriptionStatus": { "type": "string", "title": "Prescription status", "enum": ["Prescription only", "Over the counter"] },
+    "therapeuticAreas": {
+      "type": "array",
+      "title": "Therapeutic areas",
+      "x-semantic-type": "tags",
+      "x-taxonomy": { "path": "/taxonomy", "category": "therapeutic-area" },
+      "items": { "type": "string", "title": "Therapeutic area" }
+    },
+    "image": { "type": "string", "title": "Product image", "x-semantic-type": "asset", "x-asset": { "types": ["image"] } },
+    "imageAlt": { "type": "string", "title": "Image alt text", "maxLength": 160, "x-translatable": true },
+    "summary": { "type": "string", "title": "Summary", "x-semantic-type": "rich-text", "x-translatable": true },
+    "safetyInfo": {
+      "type": "string",
+      "title": "Important Safety Information",
+      "x-semantic-type": "reference",
+      "x-reference": { "schemas": ["safety-info"] }
+    },
+    "medicationGuide": {
+      "type": "string",
+      "title": "Medication guide",
+      "x-semantic-type": "reference",
+      "x-reference": { "schemas": ["medication-guide"] }
+    }
+  }
+}

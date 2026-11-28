@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "schemaName": "hls-governance"
+  },
+  "data": {
+    "owner": "Patient education",
+    "mlrStatus": "Draft",
+    "audience": "Patients",
+    "regions": [
+      "US"
+    ],
+    "notes": "Plain-language pass pending."
+  }
+}

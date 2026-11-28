@@ -1,0 +1,18 @@
+{
+  "total": 10,
+  "limit": 10,
+  "offset": 0,
+  "data": [
+    { "tag": "therapeutic-area:cardiology", "category": "therapeutic-area", "title": "Cardiology" },
+    { "tag": "therapeutic-area:metabolic", "category": "therapeutic-area", "title": "Metabolic and endocrine" },
+    { "tag": "therapeutic-area:respiratory", "category": "therapeutic-area", "title": "Respiratory" },
+    { "tag": "therapeutic-area:oncology", "category": "therapeutic-area", "title": "Oncology" },
+    { "tag": "therapeutic-area:neurology", "category": "therapeutic-area", "title": "Neurology" },
+    { "tag": "specialty:cardiology", "category": "specialty", "title": "Cardiology" },
+    { "tag": "specialty:preventive-cardiology", "category": "specialty", "title": "Preventive cardiology" },
+    { "tag": "specialty:pulmonology", "category": "specialty", "title": "Pulmonology" },
+    { "tag": "specialty:endocrinology", "category": "specialty", "title": "Endocrinology" },
+    { "tag": "specialty:family-medicine", "category": "specialty", "title": "Family medicine" }
+  ],
+  ":type": "sheet"
+}

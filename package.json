@@ -1,0 +1,20 @@
+{
+  "name": "sc-hls-prototype",
+  "private": true,
+  "type": "module",
+  "description": "Content Fragment features for DA Structured Content, as a working prototype",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/",
+    "validate": "node scripts/validate.mjs",
+    "seed": "node scripts/seed.mjs"
+  },
+  "devDependencies": {
+    "@adobe/da-sc-sdk": "^0.6.1"
+  },
+  "dependencies": {
+    "graphql": "^16.15.0"
+  }
+}

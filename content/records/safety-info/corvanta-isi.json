@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "schemaName": "safety-info"
+  },
+  "data": {
+    "title": "Corvanta Important Safety Information",
+    "drug": "/drugs/corvanta",
+    "version": "3.1",
+    "effectiveDate": "2026-10-01",
+    "boxedWarning": "",
+    "indication": "<p>Corvanta is indicated as an adjunct to diet to reduce LDL-C in adults with primary hyperlipidemia.</p>",
+    "contraindications": "<ul><li>Active liver disease</li><li>Pregnancy and breastfeeding</li><li>Hypersensitivity to any component</li></ul>",
+    "warnings": "<p><strong>Muscle effects:</strong> report unexplained muscle pain or weakness promptly. <strong>Liver:</strong> check enzymes before starting.</p>",
+    "adverseReactions": "<p>Headache, muscle aches, nausea and joint pain (2% or more).</p><p><em>Fictional product for demonstration only. Not medical advice.</em></p>"
+  }
+}

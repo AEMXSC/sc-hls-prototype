@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "schemaName": "safety-info"
+  },
+  "data": {
+    "title": "Respiliq Important Safety Information",
+    "drug": "/drugs/respiliq",
+    "version": "2.0",
+    "effectiveDate": "2026-09-15",
+    "boxedWarning": "<p><strong>Do not use Respiliq alone to treat asthma.</strong> Use only with an inhaled corticosteroid.</p>",
+    "indication": "<p>Respiliq is indicated for once-daily maintenance treatment of asthma in adults, with an inhaled corticosteroid.</p>",
+    "contraindications": "<ul><li>Relief of acute bronchospasm</li><li>Severe hypersensitivity to milk proteins</li></ul>",
+    "warnings": "<p>Do not start during a rapidly worsening episode. Seek help if your breathing gets worse.</p>",
+    "adverseReactions": "<p>Throat irritation, headache and tremor (3% or more).</p><p><em>Fictional product for demonstration only. Not medical advice.</em></p>"
+  }
+}

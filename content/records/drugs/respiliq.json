@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "schemaName": "drug"
+  },
+  "data": {
+    "name": "Respiliq",
+    "genericName": "tavoterol inhalation powder",
+    "ndc": "70123-512",
+    "drugClass": "Long-acting beta2-adrenergic agonist (LABA)",
+    "dosageForm": "Inhaler",
+    "prescriptionStatus": "Prescription only",
+    "therapeuticAreas": [
+      "therapeutic-area:respiratory"
+    ],
+    "image": "",
+    "imageAlt": "Respiliq inhaler",
+    "summary": "<p>Respiliq is a once-daily maintenance inhaler for adults with asthma.</p><p><em>Fictional product for demonstration only. Not medical advice.</em></p>",
+    "safetyInfo": "/safety-info/respiliq-isi",
+    "medicationGuide": "/medication-guides/respiliq"
+  }
+}
