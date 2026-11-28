@@ -9,7 +9,8 @@
   "scripts": {
     "test": "node --test tests/",
     "validate": "node scripts/validate.mjs",
-    "seed": "node scripts/seed.mjs"
+    "seed": "node scripts/seed.mjs",
+    "dev": "node scripts/bundle-schemas.mjs && node scripts/dev-server.mjs"
   },
   "devDependencies": {
     "@adobe/da-sc-sdk": "^0.6.1"

@@ -2,5 +2,18 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "node scripts/bundle-schemas.mjs",
   "outputDirectory": "public",
-  "functions": { "api/graphql.js": { "maxDuration": 30 } }
+  "functions": {
+    "api/graphql.js": {
+      "maxDuration": 30
+    },
+    "api/view.js": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/view/:path*",
+      "destination": "/api/view?path=/:path*"
+    }
+  ]
 }
