@@ -8,6 +8,7 @@ import { graphql } from 'graphql';
 import { buildGraphQLSchema } from '../lib/graphql.mjs';
 import { createSource } from '../lib/source.mjs';
 import { loadSchemasFromDA } from '../lib/da-schemas.mjs';
+import { modelNames, publishedModels } from '../lib/published-models.mjs';
 import bundled from '../lib/schemas.json' with { type: 'json' };
 
 const SITES = (process.env.SITES || 'aemxsc/hls-structured').split(',').map((s) => s.trim());
@@ -58,13 +59,19 @@ export default async function handler(req, res) {
     return;
   }
 
-  let schemas = bundled;
-  let schemaSource = 'deployed';
+  // the published models: the public API follows the model, without a redeploy
+  const records = await createSource({
+    org, site, tier, schemas: bundled,
+  }).all().catch(() => []);
+  let schemas = await publishedModels({
+    org, site, tier, names: modelNames(bundled, records), fallback: bundled,
+  });
+  let schemaSource = 'published';
   if (token) {
     try {
       schemas = await loadSchemasFromDA({ org, site, token });
       schemaSource = 'da';
-    } catch { /* not allowed or DA unreachable: the deployed schemas still answer */ }
+    } catch { /* not allowed or DA unreachable: the published models still answer */ }
   }
   const result = await graphql({
     schema: buildGraphQLSchema(schemas),

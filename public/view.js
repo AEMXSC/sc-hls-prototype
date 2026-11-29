@@ -97,7 +97,10 @@
         break;
       }
       case 'tags': el.replaceChildren(...(Array.isArray(value) ? value : []).map(chip)); break;
-      case 'sections': el.replaceChildren(...(Array.isArray(value) ? value : []).map(section).filter(Boolean)); break;
+      case 'sections':
+        el.replaceChildren(...(Array.isArray(value) ? value : []).map(section).filter(Boolean));
+        arrange(el);
+        break;
       case 'reference': swapReference(el, value); break;
       case 'boolean': el.textContent = value ? 'Accepting new patients' : 'Not accepting new patients'; break;
       case 'list': el.textContent = (Array.isArray(value) ? value : []).join(', '); break;
@@ -105,8 +108,69 @@
     }
   }
 
+  /*
+   * Page assembly on the page, as Contentful Studio and Contentstack Visual Builder do: once
+   * Studio has connected, page sections can be dragged, moved, removed and added here. Each
+   * change goes to Studio as an action; Studio applies it to the record and sends the draft back.
+   */
+  let studio = null;
+  function act(list, message) {
+    const path = list.closest('[data-sc-record]')?.dataset.scRecord;
+    window.parent.postMessage({
+      type: 'structured-content-action', path, pointer: `/data/${list.dataset.scField}`, ...message,
+    }, studio);
+  }
+  const tool = (label, title, onClick) => {
+    const b = make('button', 'sc-tool', label);
+    Object.assign(b, { type: 'button', title });
+    b.setAttribute('aria-label', title);
+    b.addEventListener('click', onClick);
+    return b;
+  };
+  function arrange(list) {
+    if (!studio) return;
+    const items = [...list.children].filter((c) => c.classList.contains('section'));
+    let dragged = -1;
+    items.forEach((item, i) => {
+      item.draggable = true;
+      item.classList.add('sc-arrangeable');
+      const tools = make('div', 'sc-tools');
+      tools.append(
+        make('span', 'sc-handle', '⠿'),
+        tool('↑', 'Move up', () => i > 0 && act(list, { action: 'move', from: i, to: i - 1 })),
+        tool('↓', 'Move down', () => i < items.length - 1 && act(list, { action: 'move', from: i, to: i + 1 })),
+        tool('✕', 'Remove', () => act(list, { action: 'remove', from: i })),
+      );
+      item.prepend(tools);
+      item.addEventListener('dragstart', (ev) => { dragged = i; ev.dataTransfer.effectAllowed = 'move'; item.classList.add('sc-dragging'); });
+      item.addEventListener('dragend', () => item.classList.remove('sc-dragging'));
+      item.addEventListener('dragover', (ev) => { ev.preventDefault(); item.classList.add('sc-drop'); });
+      item.addEventListener('dragleave', () => item.classList.remove('sc-drop'));
+      item.addEventListener('drop', (ev) => {
+        ev.preventDefault();
+        item.classList.remove('sc-drop');
+        if (dragged >= 0 && dragged !== i) act(list, { action: 'move', from: dragged, to: i });
+        dragged = -1;
+      });
+    });
+    let variants = [];
+    try { variants = JSON.parse(list.dataset.scVariants || '[]'); } catch { /* no add bar */ }
+    if (!variants.length) return;
+    const adder = make('div', 'sc-adder');
+    const pick = document.createElement('select');
+    pick.setAttribute('aria-label', 'Model of the new section');
+    variants.forEach((title, i) => pick.append(new Option(title, String(i))));
+    adder.append(pick, tool('+ Add section', 'Add a section at the end', () => act(list, { action: 'add', to: items.length, variant: Number(pick.value) })));
+    list.append(adder);
+  }
+  const arrangeAll = () => document.querySelectorAll('[data-sc-kind="sections"]').forEach(arrange);
+
   window.addEventListener('message', (e) => {
     if (e.source !== window.parent || !allowed(e.origin) || e.data?.type !== 'structured-content') return;
+    if (!studio) {
+      studio = e.origin; // Studio is here: sections can be arranged on the page
+      arrangeAll();
+    }
     const { path, data } = e.data;
     if (typeof path !== 'string' || !data || typeof data !== 'object') return;
     const root = document.querySelector(`[data-sc-record="${CSS.escape(path)}"]`);

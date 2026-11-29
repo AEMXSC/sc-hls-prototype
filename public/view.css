@@ -147,3 +147,20 @@ h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; }
 .quote { border-color: transparent; background: var(--brand-soft); }
 .quote p { margin: 0; font-size: 18px; font-style: italic; }
 .quote cite { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; font-style: normal; }
+
+/* a record shown on a page that uses it (an ISI on its drug page) */
+.context-bar { padding: 8px 24px; background: #fff7e0; border-bottom: 1px solid #f0dca0; font-size: 14px; }
+
+/* arranging sections on the page, inside SC Studio only */
+.sc-arrangeable { position: relative; cursor: grab; }
+.sc-arrangeable:hover { outline: 2px solid var(--brand); outline-offset: 2px; }
+.sc-dragging { opacity: .4; }
+.sc-drop { outline: 2px dashed var(--brand); outline-offset: 4px; }
+.sc-tools { position: absolute; top: -14px; right: 8px; display: none; gap: 2px; padding: 2px; border-radius: 6px; background: var(--brand); }
+.sc-arrangeable:hover .sc-tools, .sc-arrangeable:focus-within .sc-tools { display: flex; }
+.sc-handle { padding: 0 4px; color: #fff; cursor: grab; }
+.sc-tool { min-width: 26px; height: 24px; border: 0; border-radius: 4px; background: transparent; color: #fff; cursor: pointer; font: inherit; font-size: 13px; }
+.sc-tool:hover, .sc-tool:focus-visible { background: rgb(255 255 255 / 20%); }
+.sc-adder { display: flex; gap: 8px; align-items: center; grid-column: 1 / -1; padding: 12px; border: 1px dashed var(--brand); border-radius: 12px; }
+.sc-adder .sc-tool { width: auto; padding: 0 12px; background: var(--brand); }
+.sc-adder select { padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }

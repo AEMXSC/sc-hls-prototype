@@ -5,6 +5,7 @@
  */
 import { renderRecord } from '../lib/pages.mjs';
 import { createSource } from '../lib/source.mjs';
+import { modelNames, publishedModels } from '../lib/published-models.mjs';
 import bundled from '../lib/schemas.json' with { type: 'json' };
 
 const SITE = (process.env.SITES || 'aemxsc/hls-structured').split(',')[0].trim();
@@ -14,14 +15,22 @@ export default async function handler(req, res) {
   const path = `/${(url.searchParams.get('path') ?? '').replace(/^\/+/, '')}`.replace(/\/+$/, '');
   const tier = url.searchParams.get('tier') === 'preview' ? 'preview' : 'live';
   const embed = ['isi', 'link'].includes(url.searchParams.get('embed')) ? url.searchParams.get('embed') : null;
+  const context = url.searchParams.get('context') === 'page' ? 'page' : null;
+  const via = /^\/[a-z0-9][a-z0-9/-]*$/.test(url.searchParams.get('via') ?? '') ? url.searchParams.get('via') : null;
   if (!/^\/[a-z0-9][a-z0-9/-]*$/.test(path) || path.includes('//')) {
     res.status(400).send('Not a record path.');
     return;
   }
   const [org, site] = SITE.split('/');
   try {
+    const records = await createSource({
+      org, site, tier, schemas: bundled,
+    }).all().catch(() => []);
+    const schemas = await publishedModels({
+      org, site, tier, names: modelNames(bundled, records), fallback: bundled,
+    });
     const { status, html } = await renderRecord({
-      path, tier, embed, schemas: bundled, source: createSource({ org, site, tier, schemas: bundled }),
+      path, tier, embed, context, via, schemas, source: createSource({ org, site, tier, schemas }),
     });
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     // preview pages change as authors work: never cached; live pages briefly

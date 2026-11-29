@@ -68,8 +68,21 @@ test('rich text keeps the SDK subset only', () => {
 
 test('the drug page draws its sections, one model per entry', async () => {
   const { html } = await page('/drugs/corvanta');
-  assert.match(html, /<section class="sections" data-sc-field="sections" data-sc-kind="sections">/);
+  assert.match(html, /<section class="sections" data-sc-field="sections" data-sc-kind="sections" data-sc-variants="\[&quot;Benefit&quot;,&quot;Stat&quot;,&quot;Quote&quot;\]">/);
   assert.match(html, /<div class="section stat"><strong>38%<\/strong>/);
   assert.match(html, /<div class="section benefit"><h3>One tablet, once a day<\/h3>/);
   assert.match(html, /<blockquote class="section quote">/);
+});
+
+test('an ISI in context: drawn on the drug page that uses it, as its own record', async () => {
+  const { status, html } = await page('/safety-info/respiliq-isi', { context: 'page' });
+  assert.equal(status, 200);
+  assert.match(html, /<div class="context-bar">Previewing <strong>Respiliq Important Safety Information<\/strong> where it's used: on <strong>Respiliq<\/strong>/);
+  assert.match(html, /<main class="page drug" data-sc-record="\/drugs\/respiliq"/);
+  assert.match(html, /<article class="isi" data-sc-record="\/safety-info\/respiliq-isi"/, 'live drafts of the ISI patch it in place');
+});
+
+test('a page model in context is just its page', async () => {
+  const { html } = await page('/drugs/corvanta', { context: 'page' });
+  assert.doesNotMatch(html, /context-bar/);
 });
