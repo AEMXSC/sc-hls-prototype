@@ -23,6 +23,11 @@ w('records/drugs/corvanta.json', 'drug', {
   summary: `<p>Corvanta lowers LDL cholesterol when diet and exercise alone are not enough.</p>${demo}`,
   safetyInfo: '/safety-info/corvanta-isi',
   medicationGuide: '/medication-guides/corvanta',
+  sections: [
+    { type: 'stat', value: '38%', label: 'average LDL reduction at 12 weeks in clinical studies', footnote: 'Fictional figure for demonstration.' },
+    { type: 'benefit', heading: 'One tablet, once a day', text: '<p>With or without food, at any time of day.</p>' },
+    { type: 'quote', quote: 'My numbers came down within three months.', attribution: 'Patient, fictional testimonial' },
+  ],
 });
 w('records/drugs/respiliq.json', 'drug', {
   name: 'Respiliq',
@@ -37,6 +42,10 @@ w('records/drugs/respiliq.json', 'drug', {
   summary: `<p>Respiliq is a once-daily maintenance inhaler for adults with asthma.</p>${demo}`,
   safetyInfo: '/safety-info/respiliq-isi',
   medicationGuide: '/medication-guides/respiliq',
+  sections: [
+    { type: 'benefit', heading: 'Once daily, every day', text: '<p>One inhalation keeps working for 24 hours.</p>' },
+    { type: 'stat', value: '1×', label: 'a day, with your inhaled corticosteroid' },
+  ],
 });
 
 w('records/safety-info/corvanta-isi.json', 'safety-info', {

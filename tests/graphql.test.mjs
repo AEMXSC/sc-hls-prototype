@@ -86,3 +86,20 @@ test('helpers: plain text from HTML, asset name from a rendition URL', () => {
     { url: 'https://x.adobeaemcloud.com/content/dam/a/photo%201.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg', name: 'photo 1.jpg', mimeType: 'image/jpeg' },
   );
 });
+
+test("a list with several models is a union, typed by each entry's const (David's engine)", async () => {
+  const { data, errors } = await run(`{
+    drugByPath(_path: "/drugs/corvanta") {
+      sections {
+        __typename
+        ... on DrugBenefit { heading text { plaintext } }
+        ... on DrugStat { value label }
+        ... on DrugQuote { quote attribution }
+      }
+    }
+  }`);
+  assert.equal(errors, undefined);
+  assert.deepEqual(data.drugByPath.sections.map((s) => s.__typename), ['DrugStat', 'DrugBenefit', 'DrugQuote']);
+  assert.equal(data.drugByPath.sections[0].value, '38%');
+  assert.equal(data.drugByPath.sections[1].text.plaintext, 'With or without food, at any time of day.');
+});

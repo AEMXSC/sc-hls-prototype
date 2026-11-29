@@ -17,6 +17,24 @@
     "imageAlt": "Corvanta 20 mg tablet bottle",
     "summary": "<p>Corvanta lowers LDL cholesterol when diet and exercise alone are not enough.</p><p><em>Fictional product for demonstration only. Not medical advice.</em></p>",
     "safetyInfo": "/safety-info/corvanta-isi",
-    "medicationGuide": "/medication-guides/corvanta"
+    "medicationGuide": "/medication-guides/corvanta",
+    "sections": [
+      {
+        "type": "stat",
+        "value": "38%",
+        "label": "average LDL reduction at 12 weeks in clinical studies",
+        "footnote": "Fictional figure for demonstration."
+      },
+      {
+        "type": "benefit",
+        "heading": "One tablet, once a day",
+        "text": "<p>With or without food, at any time of day.</p>"
+      },
+      {
+        "type": "quote",
+        "quote": "My numbers came down within three months.",
+        "attribution": "Patient, fictional testimonial"
+      }
+    ]
   }
 }

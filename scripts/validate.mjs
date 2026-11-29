@@ -3,7 +3,8 @@
  * Checks every schema with the SC SDK (the same validateSchema both schema editors run on save)
  * and every record against its schema, so nothing the prototype writes is rejected by DA.
  */
-import { validateData, validateSchema } from '@adobe/da-sc-sdk';
+import { validateData as sdkData, validateSchema as sdkSchema } from '@adobe/da-sc-sdk';
+import * as david from '../vendor/sc-engine/index.js';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { checkRecords } from '../lib/annotations.mjs';
@@ -12,6 +13,11 @@ import {
 } from './lib/content.mjs';
 
 const schemas = await loadSchemas();
+// The SC SDK checks every model; a model with oneOf (a list with several models), which the SDK
+// doesn't support yet, is checked by David Nuescheler's engine, as SC Studio edits it.
+const usesOneOf = (schema) => JSON.stringify(schema).includes('"oneOf"');
+const validateSchema = ({ schema }) => (usesOneOf(schema) ? david.validateSchema : sdkSchema)({ schema });
+const validateData = ({ schema, data }) => (usesOneOf(schema) ? david.validateData : sdkData)({ schema, data });
 let problems = 0;
 // { valid, schemaIssues, errors? }: errors is keyed by JSON pointer
 const report = (label, { valid, schemaIssues = [], errors = {} }) => {

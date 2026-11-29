@@ -107,6 +107,114 @@
             "medication-guide"
           ]
         }
+      },
+      "sections": {
+        "type": "array",
+        "title": "Page sections",
+        "description": "The drug page, section by section: each one a Benefit, a Stat or a Quote.",
+        "items": {
+          "title": "Section",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/benefit"
+            },
+            {
+              "$ref": "#/$defs/stat"
+            },
+            {
+              "$ref": "#/$defs/quote"
+            }
+          ]
+        }
+      }
+    },
+    "$defs": {
+      "benefit": {
+        "type": "object",
+        "title": "Benefit",
+        "required": [
+          "heading"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "default": "benefit",
+            "readOnly": true,
+            "const": "benefit"
+          },
+          "heading": {
+            "type": "string",
+            "title": "Heading",
+            "maxLength": 80,
+            "x-translatable": true
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "x-semantic-type": "rich-text",
+            "x-translatable": true
+          }
+        }
+      },
+      "stat": {
+        "type": "object",
+        "title": "Stat",
+        "required": [
+          "value",
+          "label"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "default": "stat",
+            "readOnly": true,
+            "const": "stat"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value",
+            "maxLength": 12
+          },
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "maxLength": 120,
+            "x-translatable": true
+          },
+          "footnote": {
+            "type": "string",
+            "title": "Footnote",
+            "x-translatable": true
+          }
+        }
+      },
+      "quote": {
+        "type": "object",
+        "title": "Quote",
+        "required": [
+          "quote"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "default": "quote",
+            "readOnly": true,
+            "const": "quote"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote",
+            "x-semantic-type": "long-text",
+            "x-translatable": true
+          },
+          "attribution": {
+            "type": "string",
+            "title": "Attribution"
+          }
+        }
       }
     }
   },

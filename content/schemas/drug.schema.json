@@ -4,10 +4,23 @@
   "title": "Drug",
   "description": "A medicine, modelled on schema.org/Drug.",
   "x-governance": "hls-governance",
-  "required": ["name", "genericName", "ndc"],
+  "required": [
+    "name",
+    "genericName",
+    "ndc"
+  ],
   "properties": {
-    "name": { "type": "string", "title": "Brand name", "maxLength": 60 },
-    "genericName": { "type": "string", "title": "Generic name", "description": "schema.org nonProprietaryName", "maxLength": 80 },
+    "name": {
+      "type": "string",
+      "title": "Brand name",
+      "maxLength": 60
+    },
+    "genericName": {
+      "type": "string",
+      "title": "Generic name",
+      "description": "schema.org nonProprietaryName",
+      "maxLength": 80
+    },
     "ndc": {
       "type": "string",
       "title": "NDC product code",
@@ -15,30 +28,192 @@
       "pattern": "^[0-9]{4,5}-[0-9]{3,4}$",
       "x-unique": true
     },
-    "drugClass": { "type": "string", "title": "Drug class", "maxLength": 80 },
-    "dosageForm": { "type": "string", "title": "Dosage form", "enum": ["Tablet", "Capsule", "Injection", "Oral solution", "Inhaler"] },
-    "prescriptionStatus": { "type": "string", "title": "Prescription status", "enum": ["Prescription only", "Over the counter"] },
+    "drugClass": {
+      "type": "string",
+      "title": "Drug class",
+      "maxLength": 80
+    },
+    "dosageForm": {
+      "type": "string",
+      "title": "Dosage form",
+      "enum": [
+        "Tablet",
+        "Capsule",
+        "Injection",
+        "Oral solution",
+        "Inhaler"
+      ]
+    },
+    "prescriptionStatus": {
+      "type": "string",
+      "title": "Prescription status",
+      "enum": [
+        "Prescription only",
+        "Over the counter"
+      ]
+    },
     "therapeuticAreas": {
       "type": "array",
       "title": "Therapeutic areas",
       "x-semantic-type": "tags",
-      "x-taxonomy": { "path": "/taxonomy", "category": "therapeutic-area" },
-      "items": { "type": "string", "title": "Therapeutic area" }
+      "x-taxonomy": {
+        "path": "/taxonomy",
+        "category": "therapeutic-area"
+      },
+      "items": {
+        "type": "string",
+        "title": "Therapeutic area"
+      }
     },
-    "image": { "type": "string", "title": "Product image", "x-semantic-type": "asset", "x-asset": { "types": ["image"] } },
-    "imageAlt": { "type": "string", "title": "Image alt text", "maxLength": 160, "x-translatable": true },
-    "summary": { "type": "string", "title": "Summary", "x-semantic-type": "rich-text", "x-translatable": true },
+    "image": {
+      "type": "string",
+      "title": "Product image",
+      "x-semantic-type": "asset",
+      "x-asset": {
+        "types": [
+          "image"
+        ]
+      }
+    },
+    "imageAlt": {
+      "type": "string",
+      "title": "Image alt text",
+      "maxLength": 160,
+      "x-translatable": true
+    },
+    "summary": {
+      "type": "string",
+      "title": "Summary",
+      "x-semantic-type": "rich-text",
+      "x-translatable": true
+    },
     "safetyInfo": {
       "type": "string",
       "title": "Important Safety Information",
       "x-semantic-type": "reference",
-      "x-reference": { "schemas": ["safety-info"] }
+      "x-reference": {
+        "schemas": [
+          "safety-info"
+        ]
+      }
     },
     "medicationGuide": {
       "type": "string",
       "title": "Medication guide",
       "x-semantic-type": "reference",
-      "x-reference": { "schemas": ["medication-guide"] }
+      "x-reference": {
+        "schemas": [
+          "medication-guide"
+        ]
+      }
+    },
+    "sections": {
+      "type": "array",
+      "title": "Page sections",
+      "description": "The drug page, section by section: each one a Benefit, a Stat or a Quote.",
+      "items": {
+        "title": "Section",
+        "oneOf": [
+          {
+            "$ref": "#/$defs/benefit"
+          },
+          {
+            "$ref": "#/$defs/stat"
+          },
+          {
+            "$ref": "#/$defs/quote"
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "benefit": {
+      "type": "object",
+      "title": "Benefit",
+      "required": [
+        "heading"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "title": "Type",
+          "default": "benefit",
+          "readOnly": true,
+          "const": "benefit"
+        },
+        "heading": {
+          "type": "string",
+          "title": "Heading",
+          "maxLength": 80,
+          "x-translatable": true
+        },
+        "text": {
+          "type": "string",
+          "title": "Text",
+          "x-semantic-type": "rich-text",
+          "x-translatable": true
+        }
+      }
+    },
+    "stat": {
+      "type": "object",
+      "title": "Stat",
+      "required": [
+        "value",
+        "label"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "title": "Type",
+          "default": "stat",
+          "readOnly": true,
+          "const": "stat"
+        },
+        "value": {
+          "type": "string",
+          "title": "Value",
+          "maxLength": 12
+        },
+        "label": {
+          "type": "string",
+          "title": "Label",
+          "maxLength": 120,
+          "x-translatable": true
+        },
+        "footnote": {
+          "type": "string",
+          "title": "Footnote",
+          "x-translatable": true
+        }
+      }
+    },
+    "quote": {
+      "type": "object",
+      "title": "Quote",
+      "required": [
+        "quote"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "title": "Type",
+          "default": "quote",
+          "readOnly": true,
+          "const": "quote"
+        },
+        "quote": {
+          "type": "string",
+          "title": "Quote",
+          "x-semantic-type": "long-text",
+          "x-translatable": true
+        },
+        "attribution": {
+          "type": "string",
+          "title": "Attribution"
+        }
+      }
     }
   }
 }

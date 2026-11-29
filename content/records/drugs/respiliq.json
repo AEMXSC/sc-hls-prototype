@@ -16,6 +16,18 @@
     "imageAlt": "Respiliq inhaler",
     "summary": "<p>Respiliq is a once-daily maintenance inhaler for adults with asthma.</p><p><em>Fictional product for demonstration only. Not medical advice.</em></p>",
     "safetyInfo": "/safety-info/respiliq-isi",
-    "medicationGuide": "/medication-guides/respiliq"
+    "medicationGuide": "/medication-guides/respiliq",
+    "sections": [
+      {
+        "type": "benefit",
+        "heading": "Once daily, every day",
+        "text": "<p>One inhalation keeps working for 24 hours.</p>"
+      },
+      {
+        "type": "stat",
+        "value": "1×",
+        "label": "a day, with your inhaled corticosteroid"
+      }
+    ]
   }
 }

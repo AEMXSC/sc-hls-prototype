@@ -65,3 +65,11 @@ test('rich text keeps the SDK subset only', () => {
   );
   assert.equal(richText('1 < 2'), '1 &lt; 2');
 });
+
+test('the drug page draws its sections, one model per entry', async () => {
+  const { html } = await page('/drugs/corvanta');
+  assert.match(html, /<section class="sections" data-sc-field="sections" data-sc-kind="sections">/);
+  assert.match(html, /<div class="section stat"><strong>38%<\/strong>/);
+  assert.match(html, /<div class="section benefit"><h3>One tablet, once a day<\/h3>/);
+  assert.match(html, /<blockquote class="section quote">/);
+});

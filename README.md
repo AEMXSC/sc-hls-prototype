@@ -5,6 +5,8 @@ built on what already exists rather than beside it:
 
 - **David's** Structured Content API (index, full-text search, source reads) is the data layer.
 - **Kozma's** Schema Editor is the base of **SC Model Editor**, extended in his own structure.
+- **David's** editor brings what it does better: lists with several models (his engine's `oneOf`),
+  his Image type and his HTML rich text, in SC Model Editor, SC Studio, GraphQL and the pages.
 - **SC Studio** gets the authoring side.
 - No product code changed: da.live apps plus one small service, the way David built his.
 
@@ -18,6 +20,7 @@ ignores them, so nothing breaks anywhere. The proposal is [docs/annotations.md](
 | Tags | tag picker from a taxonomy sheet; `[Tag { id title category }]` in GraphQL |
 | Translatable, Unique | badge and duplicate warning in Studio; noted in the GraphQL schema |
 | Asset metadata schema | **governance** records beside each record, never delivered: Governance tab in Studio, `_governance` in GraphQL for signed-in callers only |
+| Composite with several models | David's `oneOf`: the drug page's sections are a Benefit, a Stat or a Quote each; GraphQL union `DrugBenefit | DrugStat | DrugQuote` |
 | GraphQL + GraphiQL | typed queries generated from the models, filters, full-text search, `_referencedBy` |
 
 Demo content is fictional life-sciences content on `aemxsc/hls-structured`: drugs, Important
@@ -56,7 +59,9 @@ Steps 1 and 2 run from your machine until the sc-studio branch is pushed. Run `a
 | `lib/graphql.mjs` | models → executable GraphQL schema, Content Fragment GraphQL shape (pure) |
 | `lib/source.mjs` | the GraphQL data, from David's API; passes the caller's token for governance only |
 | `api/graphql.js`, `public/index.html` | the Vercel function and GraphiQL |
-| `scripts/` | `validate` (SC SDK plus cross-record checks), `seed`, `bundle-schemas` |
+| `lib/pages.mjs`, `api/view.js`, `public/view.js` | record pages: SC Studio's channel, live drafts |
+| `vendor/sc-engine/` | David's engine, for models with `oneOf` |
+| `scripts/` | `validate` (SC SDK, David's engine for `oneOf`, cross-record checks), `seed`, `dev` (localhost:3002) |
 
 ```bash
 npm install

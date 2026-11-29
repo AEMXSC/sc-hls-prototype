@@ -130,3 +130,20 @@ h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; }
 .isi .block { margin: 14px 0; }
 .isi .block h2 { font-size: 15px; }
 .isi-source { color: var(--muted); font-size: 13px; }
+
+/* page sections: one of Benefit, Stat or Quote per entry */
+.sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 32px 0;
+}
+
+.section { margin: 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.section h3 { margin: 0 0 6px; font-size: 18px; }
+.stat strong { display: block; color: var(--brand); font-size: 40px; line-height: 1.1; }
+.stat span { display: block; margin-top: 4px; }
+.stat small { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; }
+.quote { border-left: 4px solid var(--brand); }
+.quote p { margin: 0; font-size: 18px; font-style: italic; }
+.quote cite { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; font-style: normal; }

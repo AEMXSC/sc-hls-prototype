@@ -36,6 +36,31 @@
   const text = (v) => (v === undefined || v === null ? '' : String(v));
   const chip = (id) => Object.assign(document.createElement('span'), { className: 'tag', textContent: taxonomy[id] ?? id });
 
+  const make = (tag, className, textContent) => Object.assign(document.createElement(tag), { className, textContent: textContent ?? '' });
+  /** One page section, as lib/pages.mjs draws it: a stat, a benefit or a quote. */
+  function section(s) {
+    if (s?.type === 'stat') {
+      const box = make('div', 'section stat');
+      box.append(make('strong', '', text(s.value)), make('span', '', text(s.label)));
+      if (s.footnote) box.append(make('small', '', s.footnote));
+      return box;
+    }
+    if (s?.type === 'benefit') {
+      const box = make('div', 'section benefit');
+      const body = make('div', 'rich');
+      body.append(...richNodes(s.text));
+      box.append(make('h3', '', text(s.heading)), body);
+      return box;
+    }
+    if (s?.type === 'quote') {
+      const box = make('blockquote', 'section quote');
+      box.append(make('p', '', text(s.quote)));
+      if (s.attribution) box.append(make('cite', '', s.attribution));
+      return box;
+    }
+    return null;
+  }
+
   async function swapReference(el, value) {
     if (el.dataset.scValue === (value ?? '')) return;
     el.dataset.scValue = value ?? '';
@@ -72,6 +97,7 @@
         break;
       }
       case 'tags': el.replaceChildren(...(Array.isArray(value) ? value : []).map(chip)); break;
+      case 'sections': el.replaceChildren(...(Array.isArray(value) ? value : []).map(section).filter(Boolean)); break;
       case 'reference': swapReference(el, value); break;
       case 'boolean': el.textContent = value ? 'Accepting new patients' : 'Not accepting new patients'; break;
       case 'list': el.textContent = (Array.isArray(value) ? value : []).join(', '); break;
