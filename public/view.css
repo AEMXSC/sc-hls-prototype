@@ -144,6 +144,6 @@ h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; }
 .stat strong { display: block; color: var(--brand); font-size: 40px; line-height: 1.1; }
 .stat span { display: block; margin-top: 4px; }
 .stat small { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; }
-.quote { border-left: 4px solid var(--brand); }
+.quote { border-color: transparent; background: var(--brand-soft); }
 .quote p { margin: 0; font-size: 18px; font-style: italic; }
 .quote cite { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; font-style: normal; }
