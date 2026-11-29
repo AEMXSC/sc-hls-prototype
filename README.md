@@ -1,5 +1,8 @@
 # Content Fragment features for Structured Content: a working prototype
 
+Live at https://sc-hls-prototype.vercel.app (GraphiQL) and `/view/<record path>` (record pages).
+Vercel deploys `main` on every push; pull requests get a preview deployment.
+
 What Structured Content needs to replace Content Fragments for regulated, headless content,
 built on what already exists rather than beside it:
 
