@@ -57,6 +57,7 @@ test('referenced by: everything that uses a drug, for impact analysis', async ()
   assert.equal(errors, undefined);
   const refs = data.drugByPath._referencedBy.map((r) => `${r.record._schema} ${r.record._path} .${r.field}`).sort();
   assert.deepEqual(refs, [
+    'landing-page /landing-pages/corvanta-heart-month .drug',
     'medication-guide /medication-guides/corvanta .drug',
     'provider /providers/amara-okafor .prescribes',
     'safety-info /safety-info/corvanta-isi .drug',

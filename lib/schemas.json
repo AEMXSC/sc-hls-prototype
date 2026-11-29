@@ -16,6 +16,10 @@
         "title": "Brand name",
         "maxLength": 60
       },
+      "testName": {
+        "type": "string",
+        "title": "Test name "
+      },
       "genericName": {
         "type": "string",
         "title": "Generic name",
@@ -296,6 +300,163 @@
         "type": "string",
         "title": "Review notes",
         "x-semantic-type": "long-text"
+      }
+    }
+  },
+  "landing-page": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "title": "Landing page",
+    "description": "A campaign page built section by section on the page. Its Important Safety Information is required, so it can never be left off.",
+    "x-governance": "hls-governance",
+    "required": [
+      "title",
+      "drug",
+      "safetyInfo"
+    ],
+    "properties": {
+      "title": {
+        "type": "string",
+        "title": "Page title",
+        "maxLength": 80,
+        "x-translatable": true
+      },
+      "intro": {
+        "type": "string",
+        "title": "Intro",
+        "maxLength": 240,
+        "x-semantic-type": "long-text",
+        "x-translatable": true
+      },
+      "drug": {
+        "type": "string",
+        "title": "Drug",
+        "description": "The product this page promotes.",
+        "x-semantic-type": "reference",
+        "x-reference": {
+          "schemas": [
+            "drug"
+          ]
+        }
+      },
+      "sections": {
+        "type": "array",
+        "title": "Page sections",
+        "description": "Built on the page: add, drag and remove sections in SC Studio.",
+        "items": {
+          "title": "Section",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/benefit"
+            },
+            {
+              "$ref": "#/$defs/stat"
+            },
+            {
+              "$ref": "#/$defs/quote"
+            }
+          ]
+        }
+      },
+      "safetyInfo": {
+        "type": "string",
+        "title": "Important Safety Information",
+        "description": "Required: shown on every view of this page.",
+        "x-semantic-type": "reference",
+        "x-reference": {
+          "schemas": [
+            "safety-info"
+          ]
+        }
+      }
+    },
+    "$defs": {
+      "benefit": {
+        "type": "object",
+        "title": "Benefit",
+        "required": [
+          "heading"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "default": "benefit",
+            "readOnly": true,
+            "const": "benefit"
+          },
+          "heading": {
+            "type": "string",
+            "title": "Heading",
+            "maxLength": 80,
+            "x-translatable": true
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "x-semantic-type": "rich-text",
+            "x-translatable": true
+          }
+        }
+      },
+      "stat": {
+        "type": "object",
+        "title": "Stat",
+        "required": [
+          "value",
+          "label"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "default": "stat",
+            "readOnly": true,
+            "const": "stat"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value",
+            "maxLength": 12
+          },
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "maxLength": 120,
+            "x-translatable": true
+          },
+          "footnote": {
+            "type": "string",
+            "title": "Footnote",
+            "x-translatable": true
+          }
+        }
+      },
+      "quote": {
+        "type": "object",
+        "title": "Quote",
+        "required": [
+          "quote"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "default": "quote",
+            "readOnly": true,
+            "const": "quote"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote",
+            "x-semantic-type": "long-text",
+            "x-translatable": true
+          },
+          "attribution": {
+            "type": "string",
+            "title": "Attribution"
+          }
+        }
       }
     }
   },

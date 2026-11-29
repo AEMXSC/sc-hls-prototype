@@ -40,7 +40,7 @@ test('schema.org JSON-LD: Drug and Physician', async () => {
 
 test('an ISI page lists every record that uses it', async () => {
   const { html } = await page('/safety-info/corvanta-isi');
-  assert.match(html, /Used by 1 record/);
+  assert.match(html, /Used by 2 records/, 'the drug page and the landing page');
   assert.match(html, /href="\/view\/drugs\/corvanta\?tier=preview"/);
 });
 
@@ -85,4 +85,13 @@ test('an ISI in context: drawn on the drug page that uses it, as its own record'
 test('a page model in context is just its page', async () => {
   const { html } = await page('/drugs/corvanta', { context: 'page' });
   assert.doesNotMatch(html, /context-bar/);
+});
+
+test('a landing page starts as a blank canvas: no sections, its ISI required and in place', async () => {
+  const { status, html } = await page('/landing-pages/corvanta-heart-month');
+  assert.equal(status, 200);
+  assert.match(html, /<main class="page landing" data-sc-record="\/landing-pages\/corvanta-heart-month"/);
+  assert.match(html, /<section class="sections" data-sc-field="sections" data-sc-kind="sections" data-sc-variants="\[&quot;Benefit&quot;,&quot;Stat&quot;,&quot;Quote&quot;\]"><\/section>/);
+  assert.match(html, /<article class="isi" data-sc-record="\/safety-info\/corvanta-isi"/);
+  assert.match(html, /data-sc-record-link="\/drugs\/corvanta">Corvanta<\/a>/);
 });

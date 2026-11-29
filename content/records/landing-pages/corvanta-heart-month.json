@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "schemaName": "landing-page"
+  },
+  "data": {
+    "title": "Know your numbers this Heart Month",
+    "intro": "A fictional campaign page for demonstration only.",
+    "drug": "/drugs/corvanta",
+    "sections": [],
+    "safetyInfo": "/safety-info/corvanta-isi"
+  }
+}

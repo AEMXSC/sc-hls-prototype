@@ -152,15 +152,60 @@ h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; }
 .context-bar { padding: 8px 24px; background: #fff7e0; border-bottom: 1px solid #f0dca0; font-size: 14px; }
 
 /* arranging sections on the page, inside SC Studio only */
-.sc-arrangeable { position: relative; cursor: grab; }
-.sc-arrangeable:hover { outline: 2px solid var(--brand); outline-offset: 2px; }
+.sc-arrangeable { position: relative; cursor: pointer; }
+.sc-arrangeable:hover { outline: 1px solid var(--brand); outline-offset: 3px; }
+.sc-arrangeable:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.sc-selected, .sc-selected:hover { outline: 2px solid var(--brand); outline-offset: 3px; }
 .sc-dragging { opacity: .4; }
-.sc-drop { outline: 2px dashed var(--brand); outline-offset: 4px; }
-.sc-tools { position: absolute; top: -14px; right: 8px; display: none; gap: 2px; padding: 2px; border-radius: 6px; background: var(--brand); }
-.sc-arrangeable:hover .sc-tools, .sc-arrangeable:focus-within .sc-tools { display: flex; }
+.sc-drop { outline: 2px dashed var(--brand); outline-offset: 6px; }
+.sc-tools { position: absolute; top: -14px; right: 8px; z-index: 2; display: none; gap: 2px; padding: 2px; border-radius: 6px; background: var(--brand); }
+.sc-arrangeable:hover .sc-tools, .sc-selected .sc-tools, .sc-arrangeable:focus-within .sc-tools { display: flex; }
 .sc-handle { padding: 0 4px; color: #fff; cursor: grab; }
+.sc-label { padding: 0 6px 0 2px; color: #fff; font-size: 12px; font-weight: 700; line-height: 24px; border-right: 1px solid rgb(255 255 255 / 30%); margin-right: 2px; }
+.sc-tool:last-child { padding: 0 8px; }
+/* editing in Studio: a shorter ISI tray, so it doesn't cover the canvas */
+body.sc-studio { --tray-h: 22vh; }
 .sc-tool { min-width: 26px; height: 24px; border: 0; border-radius: 4px; background: transparent; color: #fff; cursor: pointer; font: inherit; font-size: 13px; }
 .sc-tool:hover, .sc-tool:focus-visible { background: rgb(255 255 255 / 20%); }
-.sc-adder { display: flex; gap: 8px; align-items: center; grid-column: 1 / -1; padding: 12px; border: 1px dashed var(--brand); border-radius: 12px; }
-.sc-adder .sc-tool { width: auto; padding: 0 12px; background: var(--brand); }
-.sc-adder select { padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+
+/* "+" at either side of a section: the new one goes in exactly there */
+.sc-insert {
+  position: absolute; top: 50%; z-index: 2; display: none;
+  width: 24px; height: 24px; border: 0; border-radius: 50%;
+  background: var(--brand); color: #fff; font: 600 16px/24px system-ui, sans-serif; cursor: pointer;
+  translate: 0 -50%;
+}
+.sc-insert.before { left: -20px; }
+.sc-insert.after { right: -20px; }
+.sc-arrangeable:hover .sc-insert, .sc-selected .sc-insert, .sc-insert:focus-visible { display: block; }
+.sc-insert:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.sc-menu {
+  position: absolute; top: calc(50% + 16px); left: 50%; z-index: 3; min-width: 180px;
+  padding: 6px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--panel); box-shadow: 0 10px 30px rgb(0 0 0 / 15%);
+  translate: -50% 0; cursor: default;
+}
+.sc-menu-title { margin: 4px 8px 6px; color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.sc-menu-item { display: block; width: 100%; padding: 8px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.sc-menu-item:hover, .sc-menu-item:focus-visible { background: var(--brand-soft); outline: none; }
+
+/* the end of the list: add one more, or the blank canvas when the page has none yet */
+.sc-add-tile { display: grid; place-content: center; gap: 8px; min-height: 96px; padding: 16px; border: 1px dashed var(--brand); border-radius: 12px; color: var(--muted); text-align: center; }
+.sc-empty { grid-column: 1 / -1; min-height: 260px; background: var(--panel); }
+.sc-empty-title { margin: 0; color: var(--ink); font-size: 20px; font-weight: 700; }
+.sc-empty-text { max-width: 46ch; margin: 0 auto 8px; }
+.sc-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.sc-choice { height: 32px; padding: 0 12px; border: 1px solid var(--brand); border-radius: 6px; background: var(--panel); color: var(--brand); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.sc-choice:hover, .sc-choice:focus-visible { background: var(--brand); color: #fff; }
+
+/* landing page: built on the page */
+.landing-hero { padding: 40px 0 8px; }
+.landing-hero h1 { max-width: 22ch; margin: 4px 0 12px; font-size: 40px; line-height: 1.1; }
+.lede { max-width: 60ch; margin: 0; color: var(--muted); font-size: 18px; }
+
+/* a component dragged in from Studio's palette: where it would go */
+.sc-incoming .sc-add-tile { border-style: solid; background: var(--brand-soft); }
+.sc-drop-before { box-shadow: -6px 0 0 -2px var(--brand); }
+.sc-drop-after { box-shadow: 6px 0 0 -2px var(--brand); }
+.sc-drop-end { outline: 2px solid var(--brand); outline-offset: 2px; }

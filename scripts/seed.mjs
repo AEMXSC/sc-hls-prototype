@@ -8,6 +8,8 @@
  *   5. --build-index: builds the preview and live query indexes, once for a new site
  *
  * Runs validate first and stops on any problem. Dry run with --dry-run.
+ * --only <model>: just that model, its records and their governance (no taxonomy), so a
+ * new model goes in without overwriting edits authors made to the others in DA.
  * Auth: DA_TOKEN or ~/.aem/da-token.json (npx github:adobe-rnd/da-auth-helper token).
  */
 import { execFileSync } from 'node:child_process';
@@ -24,6 +26,8 @@ const SC_API = (process.env.SC_API || 'https://sc-api.aem.services').replace(/\/
 const DA_ADMIN = 'https://admin.da.live';
 const HLX_ADMIN = 'https://admin.hlx.page';
 const DRY_RUN = process.argv.includes('--dry-run');
+const ONLY = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
+if (ONLY !== null && !/^[a-z0-9][a-z0-9-]*$/.test(ONLY ?? '')) throw new Error('--only takes a model name, e.g. --only landing-page');
 let failures = 0;
 
 async function loadToken() {
@@ -61,25 +65,34 @@ async function main() {
   const auth = { Authorization: `Bearer ${token}` };
   const hlx = { ...auth, 'x-content-source-authorization': `Bearer ${token}` };
 
-  for (const [name, schema] of Object.entries(await loadSchemas())) {
+  for (const [name, schema] of Object.entries(await loadSchemas()).filter(([n]) => !ONLY || n === ONLY)) {
     const html = `<body><header></header><main><div><pre><code>${escapeHtml(JSON.stringify(schema, null, 2))}</code></pre></div></main><footer></footer></body>`;
     await daUpload(auth, `/.da/forms/schemas/${name}.html`, new Blob([html], { type: 'text/html' }));
+    // published, as SC Model Editor does on save: apps read the model from the site
+    for (const tier of ['preview', 'live']) {
+      await call(`${tier} model ${name}`, `${HLX_ADMIN}/${tier}/${ORG}/${SITE}/main/.da/forms/schemas/${name}`, { method: 'POST', headers: hlx });
+    }
   }
 
-  const sheet = await readFile(join(CONTENT, 'taxonomy.json'), 'utf8');
-  await daUpload(auth, '/taxonomy.json', new Blob([sheet], { type: 'application/json' }));
-  for (const tier of ['preview', 'live']) {
-    await call(`${tier} /taxonomy.json`, `${HLX_ADMIN}/${tier}/${ORG}/${SITE}/main/taxonomy.json`, { method: 'POST', headers: hlx });
+  if (!ONLY) {
+    const sheet = await readFile(join(CONTENT, 'taxonomy.json'), 'utf8');
+    await daUpload(auth, '/taxonomy.json', new Blob([sheet], { type: 'application/json' }));
+    for (const tier of ['preview', 'live']) {
+      await call(`${tier} /taxonomy.json`, `${HLX_ADMIN}/${tier}/${ORG}/${SITE}/main/taxonomy.json`, { method: 'POST', headers: hlx });
+    }
   }
 
   const put = (path, doc) => call(`save ${path}`, `${SC_API}/source/${ORG}/${SITE}${path}.json`, {
     method: 'PUT', headers: { ...auth, 'Content-Type': 'application/json' }, body: JSON.stringify(doc),
   });
-  for (const { path, doc } of await loadRecords()) {
+  const records = (await loadRecords()).filter(({ doc }) => !ONLY || doc.metadata.schemaName === ONLY);
+  const paths = new Set(records.map((r) => r.path));
+  for (const { path, doc } of records) {
     await put(path, doc);
     await call(`publish ${path}`, `${SC_API}/source/${ORG}/${SITE}${path}.json`, { method: 'POST', headers: auth });
   }
-  for (const { path, doc } of await loadGovernance()) await put(path, doc); // source only
+  const governance = (await loadGovernance()).filter(({ path }) => !ONLY || paths.has(path.slice('/.governance'.length)));
+  for (const { path, doc } of governance) await put(path, doc); // source only
 
   if (process.argv.includes('--build-index')) {
     for (const tier of ['preview', 'live']) {

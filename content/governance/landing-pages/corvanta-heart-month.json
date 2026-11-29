@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "schemaName": "hls-governance"
+  },
+  "data": {
+    "owner": "Cardio brand team",
+    "mlrStatus": "Draft",
+    "jobCode": "CRV-10588",
+    "audience": "Patients",
+    "regions": [
+      "US"
+    ],
+    "reviewers": []
+  }
+}
