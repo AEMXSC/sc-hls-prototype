@@ -25,3 +25,33 @@ test('the index answers when the record read fails', async () => {
   });
   assert.equal((await source.byPath('/a')).data.v, 'old');
 });
+
+test('a record\'s rich text comes resolved: da-sc first, not the SC API\'s self:// link', async () => {
+  const fetchImpl = async (url) => {
+    if (url.includes('query.json')) return json({ data: [] });
+    if (url.startsWith('https://da-sc.adobeaem.workers.dev/preview/rich/s/drugs/c')) return json({ metadata: { schemaName: 'drug' }, data: { summary: '<p>Lowers LDL.</p>' } });
+    return json({ metadata: { schemaName: 'drug' }, data: { summary: 'self://rich-text#summary-1' } });
+  };
+  const source = createSource({
+    org: 'rich', site: 's', tier: 'preview', schemas: {}, fetchImpl,
+  });
+  assert.equal((await source.byPath('/drugs/c')).data.summary, '<p>Lowers LDL.</p>');
+});
+
+test('index entries with self:// links are read from the record; the rest stay as indexed', async () => {
+  const fetchImpl = async (url) => {
+    if (url.includes('query.json')) {
+      return json({ data: [
+        { path: '/drugs/c', metadata: { schemaName: 'drug' }, data: { summary: 'self://rich-text#summary-1' } },
+        { path: '/drugs/r', metadata: { schemaName: 'drug' }, data: { summary: '<p>Plain.</p>' } },
+      ] });
+    }
+    if (url.endsWith('/drugs/c')) return json({ metadata: { schemaName: 'drug' }, data: { summary: '<p>Resolved.</p>' } });
+    return json({}, 404);
+  };
+  const source = createSource({
+    org: 'list', site: 's', tier: 'preview', schemas: {}, fetchImpl,
+  });
+  const byPath = Object.fromEntries((await source.all()).map((r) => [r.path, r.data.summary]));
+  assert.deepEqual(byPath, { '/drugs/c': '<p>Resolved.</p>', '/drugs/r': '<p>Plain.</p>' });
+});
